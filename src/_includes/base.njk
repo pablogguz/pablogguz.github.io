@@ -7,6 +7,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>{{ pageTitle }}{% if title and page.url != "/" %} · {{ site.title }}{% endif %}</title>
+  {%- if unlisted %}
+  <meta name="robots" content="noindex, nofollow">
+  {%- endif %}
   <meta name="description" content="{{ metaDesc }}">
   <meta name="author" content="{{ site.author }}">
   <link rel="canonical" href="{{ page.url | absoluteUrl(site.url) }}">

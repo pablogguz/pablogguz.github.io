@@ -714,7 +714,7 @@ html.dark .prose img { filter: brightness(0.92); }
 .callout-body { min-width: 0; }
 .callout-body > * + * { margin-top: 0.6em; }
 .callout-body p { margin: 0; }
-.callout-header { font-family: var(--mono); font-size: 0.72rem; color: var(--callout, var(--ink-2)); text-transform: lowercase; }
+.callout-header { font-family: var(--mono); font-size: 0.72rem; color: var(--callout, var(--ink-2)); }
 .callout-note { --callout: #2f5d8a; }
 .callout-tip { --callout: #2f6f4f; }
 .callout-warning { --callout: #9a6a1f; }

@@ -284,8 +284,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "node_modules/katex/dist/fonts": "assets/katex/fonts" });
   eleventyConfig.addWatchTarget("src/assets/");
 
+  // `unlisted: true` posts build at their URL but stay out of every listing
+  // (blog index, home, feeds, search, prev/next) and carry a noindex tag
   eleventyConfig.addCollection("posts", (api) =>
-    api.getFilteredByGlob(["src/blog/posts/*.md", "src/blog/drafts/*.md"]).sort((a, b) => b.date - a.date)
+    api.getFilteredByGlob(["src/blog/posts/*.md", "src/blog/drafts/*.md"])
+      .filter((p) => !p.data.unlisted)
+      .sort((a, b) => b.date - a.date)
   );
 
   eleventyConfig.addShortcode("icon", icon);
