@@ -28,6 +28,7 @@ name = "WikiBarrio"
 desc = "An interactive visualization tool to explore neighborhood-level socio-demographic data from Spain"
 tags = []
 icon = "/img/favicons/wikibarrio.svg"
+icon_dark = "/img/favicons/wikibarrio-dark.svg"
 shiny_url = "https://www.wikibarrio.es/"
 links = [
   { name = "El Español", url = "https://www.elespanol.com/elandroidelibre/noticias-y-novedades/20260221/google-maps-informacion-economica-barrio-extranjeros-renta-edades/1003744122806_0.html" },
@@ -57,6 +58,7 @@ name = "nta-spain.es"
 desc = "Interactive visualization of National Transfer Accounts data for Spain, showing how economic resources flow between generations"
 tags = []
 icon = "/img/favicons/nta-spain.svg"
+icon_dark = "/img/favicons/nta-spain-dark.svg"
 shiny_url = "https://nta-spain.es/"
 links = []
 
@@ -104,6 +106,7 @@ name = "econphdplacements.com"
 desc = "An interactive platform to explore placement outcomes for PhD graduates in economics across departments worldwide"
 tags = []
 icon = "/img/favicons/econphdplacements.svg"
+icon_dark = "/img/favicons/econphdplacements-dark.svg"
 shiny_url = "https://econphdplacements.com/"
 links = []
 
@@ -122,6 +125,7 @@ name = "dedonde.es"
 desc = "Interactive online application to explore the international migrant stock in Spain using microdata from administrative municipal registers and the census"
 tags = []
 icon = "/img/favicons/dedonde.svg"
+icon_dark = "/img/favicons/dedonde-dark.svg"
 shiny_url = "http://dedonde.es/"
 links = [
   { name = "Infobae", url = "https://www.infobae.com/espana/2025/04/23/las-dos-caras-de-la-inmigracion-en-espana-los-marroquies-vienen-en-edad-de-trabajar-y-los-britanicos-despues-de-jubilarse/" },
@@ -132,6 +136,7 @@ name = "comparatuingreso.es"
 desc = "An interactive online tool that allows users to calculate their relative position in the income distribution of Spain using census tract-level administrative data from income tax returns"
 tags = []
 icon = "/img/favicons/comparatuingreso.svg"
+icon_dark = "/img/favicons/comparatuingreso-dark.svg"
 shiny_url = "https://comparatuingreso.es/"
 links = [
    { name = "COPE", url = "https://www.cope.es/actualidad/economia/noticias/ganas-mas-dinero-vecino-truco-descubrirlo-te-pillen-20241209_3058228.html" },
