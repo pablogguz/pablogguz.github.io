@@ -43,7 +43,7 @@ export default {
   },
 
   footer: {
-    copyright: "made by pablo w/ ❤️",
+    copyright: "made by pablo w/", // footer.njk adds the heart icon
     disclaimer: "All the content shared on this website is completely my own and does not reflect the views of the EBRD.",
   },
 
