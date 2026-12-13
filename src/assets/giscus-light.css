@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..700;1,400..700&display=swap");
 /* giscus theme — keep in sync with the light tokens in css/site.css */
 main {
   --color-prettylights-syntax-comment: #8e8e95;
@@ -23,5 +24,5 @@ main {
   --color-accent-muted: rgba(43, 80, 255, 0.3);
   --color-accent-subtle: rgba(43, 80, 255, 0.08);
   --color-primer-shadow-inset: none;
-  font-family: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  font-family: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
 }

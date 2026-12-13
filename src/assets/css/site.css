@@ -1,8 +1,9 @@
 /* =====================================================================
    pablogguz.github.io — one stylesheet, no framework.
-   "studio": Geist for everything you read, Geist Mono for the small
-   voice (meta, labels, code). Cool white, near-black, one cobalt; hairline
-   rules, 10–16px radii, nothing louder than a 1px line.
+   "studio": Schibsted Grotesk for everything, figures included (the face
+   of the charts in the posts), Geist Mono for code only. Cool white,
+   near-black, one cobalt; hairline rules, 10–16px radii, nothing louder
+   than a 1px line.
    ---------------------------------------------------------------------
    1 tokens · 2 fonts · 3 base · 4 header/footer · 5 home · 6 lists
    7 post · 8 prose · 9 extras · 10 projects · 11 misc pages · 12 motion
@@ -24,7 +25,7 @@
   --shade: #2c3246;       /* window light: the leaf shadow by day */
   --lamp: #ffdeac;        /* window light: the lamp through the blind by night */
 
-  --sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --measure: 40rem;
@@ -53,7 +54,7 @@ html.dark {
 }
 
 /* 2 · fonts ----------------------------------------------------------- */
-/* Geist and Geist Mono come from Google Fonts (base.njk). To self-host
+/* Schibsted Grotesk and Geist Mono come from Google Fonts (base.njk). To self-host
    them, put the variable woff2 files (latin + latin-ext) in assets/fonts/,
    add their @font-face rules here, and drop the link in base.njk. */
 
@@ -107,10 +108,11 @@ svg[fill="none"] { fill: none; } /* stroke icons (search) stay outlines */
 button { font: inherit; color: inherit; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 2.5rem 0; }
 
-/* mono voice: figures only (dates, reading times, years, numbers) and code */
+/* figures (dates, reading times, years, numbers): the body face with
+   fixed-width digits, so columns of them line up. Mono is for code only. */
 .mono, .post-meta, .nf-code {
-  font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0;
 }
 /* the small voice: labels and the small print, in the body face a step smaller */
@@ -262,7 +264,7 @@ html.dark .dock-app.on .tile { box-shadow: 0 12px 20px -12px rgba(0, 0, 0, 0.9);
   transition: opacity 200ms var(--ease), transform 360ms var(--ease-out), visibility 0s linear 200ms;
 }
 .cap.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
-.cap-name { margin: 0; font-size: 0.98rem; font-weight: 560; line-height: 1.35; }
+.cap-name { margin: 0; font-size: 0.98rem; font-weight: 500; line-height: 1.35; }
 .cap-name a { color: var(--ink); text-decoration: none; }
 .cap-name a:hover { color: var(--accent); }
 .cap-desc { margin: 0.25rem 0 0; color: var(--ink-2); font-size: 0.9rem; line-height: 1.55; }
@@ -348,9 +350,9 @@ html.dark .dock-app.on .tile { box-shadow: 0 12px 20px -12px rgba(0, 0, 0, 0.9);
 .page-title {
   margin: 0 0 0.5rem;
   font-size: 1.85rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.15;
-  letter-spacing: -0.032em;
+  letter-spacing: -0.02em;
 }
 .page-lede { margin: 0 0 2.5rem; color: var(--ink-2); }
 main > .wrap:first-child:not(.home-intro) { padding-top: 3rem; }
@@ -399,8 +401,7 @@ main > .wrap:first-child:not(.home-intro) { padding-top: 3rem; }
   gap: 1rem;
   margin: 2.5rem 0 0.25rem;
   color: var(--ink-3);
-  font-family: var(--mono);
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
 }
 .year-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
@@ -461,7 +462,7 @@ main > .wrap:first-child:not(.home-intro) { padding-top: 3rem; }
 .post-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
 html.dark .post-thumb img { filter: brightness(0.9); }
 .post-text { grid-area: text; display: block; min-width: 0; }
-.post-list--rich .post-title { display: block; font-size: 1.02rem; font-weight: 560; line-height: 1.38; text-wrap: pretty; }
+.post-list--rich .post-title { display: block; font-size: 1.02rem; font-weight: 500; line-height: 1.38; text-wrap: pretty; }
 .post-list--rich .post-desc {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -519,9 +520,9 @@ html.dark .post-thumb img { filter: brightness(0.9); }
 .post-header .post-title {
   display: block;
   font-size: 2rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.14;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   margin: 0 0 0.75rem;
   text-wrap: balance;
 }
@@ -531,7 +532,7 @@ html.dark .post-thumb img { filter: brightness(0.9); }
 .byline-text { margin: 0; display: flex; flex-direction: column; line-height: 1.4; }
 .byline-name { font-size: 0.8rem; font-weight: 500; color: var(--ink); text-decoration: none; }
 .byline-name:hover { color: var(--accent); }
-.byline-meta { display: flex; gap: 0.75rem; font-family: var(--mono); font-size: 0.72rem; color: var(--ink-3); }
+.byline-meta { display: flex; gap: 0.75rem; font-size: 0.78rem; font-variant-numeric: tabular-nums; color: var(--ink-3); }
 
 /* the contents carry the section numbers too */
 .toc-aside > nav > ol, .toc-inline > ol { counter-reset: toc; }
@@ -539,7 +540,6 @@ html.dark .post-thumb img { filter: brightness(0.9); }
 .toc-aside > nav > ol > li > a::before, .toc-inline > ol > li > a::before {
   content: counter(toc, decimal-leading-zero);
   margin-right: 0.6em;
-  font-family: var(--mono);
   font-variant-numeric: tabular-nums;
   color: var(--ink-3);
 }
@@ -610,7 +610,7 @@ html.dark .post-thumb img { filter: brightness(0.9); }
     border-left: 1px solid var(--line);
     transition: border-color var(--fast) var(--ease), color var(--fast) var(--ease);
   }
-  .sidenote .sidenote-num { font-family: var(--mono); font-size: 0.7rem; color: var(--accent); margin-right: 0.4rem; }
+  .sidenote .sidenote-num { font-size: 0.75rem; font-variant-numeric: tabular-nums; color: var(--accent); margin-right: 0.4rem; }
   .sidenote p { display: inline; margin: 0; font-size: inherit; }
   .sidenote.flash { border-left-color: var(--accent); color: var(--ink); }
 }
@@ -633,9 +633,9 @@ html.dark .post-thumb img { filter: brightness(0.9); }
 .prose p { margin: 0; }
 .prose p + p { margin-top: 1.1em; }
 .prose h2, .prose h3, .prose h4 {
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.25;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.015em;
   color: var(--ink);
   margin: 2.4em 0 0.7em;
 }
@@ -674,10 +674,9 @@ html.dark .prose img { filter: brightness(0.92); }
   content: counter(section, decimal-leading-zero);
   display: block;
   margin-bottom: 0.55rem;
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 400;
-  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
   color: var(--accent);
 }
 
@@ -756,8 +755,7 @@ html.dark .callout-alert { --callout: #ff8389; }
   border-radius: 6px;
   background: var(--paper);
   color: var(--ink-3);
-  font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   cursor: pointer;
   opacity: 0;
   transition: opacity var(--fast) var(--ease), color var(--fast) var(--ease);
@@ -796,16 +794,16 @@ html.dark .callout-alert { --callout: #ff8389; }
 .footnotes hr { display: none; }
 .footnotes-list { padding-left: 1.4em; }
 .footnote-item p { display: inline; }
-.footnote-ref a, .footnote-backref { font-family: var(--mono); font-size: 0.7rem; text-decoration: none; }
+.footnote-ref a, .footnote-backref { font-size: 0.75rem; font-variant-numeric: tabular-nums; text-decoration: none; }
 .footnote-ref a::before { content: "["; } .footnote-ref a::after { content: "]"; }
 .footnote-backref { margin-left: 0.3em; }
 
 /* charts (the ::: chart container) */
 .prose figure.chart { padding: 1.1rem 1.2rem; border: 1px solid var(--line); border-radius: var(--r-lg); }
 .chart-head { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 0.75rem; text-align: left; }
-.chart-anchor { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-3); text-decoration: none; }
+.chart-anchor { font-size: 0.78rem; color: var(--ink-3); text-decoration: none; }
 .chart-anchor:hover { color: var(--accent); }
-.chart-title { font-weight: 600; }
+.chart-title { font-weight: 500; }
 .chart-subtitle { color: var(--ink-2); font-size: 0.95rem; }
 .chart-foot { display: flex; flex-direction: column; gap: 0.1rem; text-align: left; font-size: 0.8rem; }
 
@@ -898,7 +896,7 @@ html.dark .callout-alert { --callout: #ff8389; }
 
 .entry-tile { margin-top: 0.05rem; }
 .entry-kicker { margin: 0 0 0.25rem; font-size: 0.8rem; color: var(--ink-3); }
-.entry-title { margin: 0; font-size: 1.06rem; font-weight: 560; line-height: 1.35; text-wrap: balance; }
+.entry-title { margin: 0; font-size: 1.06rem; font-weight: 500; line-height: 1.35; text-wrap: balance; }
 .entry-link { color: var(--ink); text-decoration: none; }
 .entry-link::after { content: ""; position: absolute; inset: 0; } /* the whole row is the link */
 /* the underline is a 1px gradient that grows, so it can write itself */
@@ -994,7 +992,7 @@ html.dark .modal { box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.8); }
 
 .modal-body { padding: 1.5rem 1.75rem 1.4rem; }
 .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
-.modal-title { margin: 0; font-size: 1.2rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.025em; }
+.modal-title { margin: 0; font-size: 1.2rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.015em; }
 .modal-close {
   flex: 0 0 auto;
   margin: -0.35rem -0.4rem 0 0;
@@ -1066,8 +1064,7 @@ html.dark .modal { box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.8); }
 html.dark .btn-primary { color: var(--accent-ink); }
 .modal-mail {
   margin-left: auto;
-  font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--ink-3);
   user-select: all;
 }
