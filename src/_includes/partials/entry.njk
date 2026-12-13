@@ -4,12 +4,11 @@
     the source sits above the title as a kicker. An entry with an icon gets
     a tile beside it (an icon_dark, if given, replaces the icon while the
     dark theme is on); one without, like the policy reports, does not. -#}
-{%- macro entry(p, n, kind) %}
+{%- macro entry(p, kind) %}
 {%- set policy = kind == "policy" %}
 {%- set primary = (p.pdf_url or p.shiny_url) if policy else (p.shiny_url or p.r_url or p.github_url or p.pdf_url) %}
 {%- set parts = p.name | splitSource %}
 <li class="entry{% if not p.icon %} entry--plain{% endif %}">
-  <span class="entry-num" aria-hidden="true">{% if n < 10 %}0{% endif %}{{ n }}</span>
   {%- if p.icon %}
   <span class="tile entry-tile" aria-hidden="true">
     <img{% if p.icon_dark %} class="only-light"{% endif %} src="{{ p.icon }}" alt="" width="28" height="28" loading="lazy">
@@ -23,19 +22,19 @@
     <h2 class="entry-title">
       {%- if primary %}<a class="entry-link" href="{{ primary }}" target="_blank" rel="noopener noreferrer">{% endif %}
       <span class="entry-name">{{ parts[0] }}</span>
-      {%- if primary %}<span class="entry-arrow" aria-hidden="true">↗</span></a>{% endif %}
+      {%- if primary %}</a>{% endif %}
     </h2>
     <p class="entry-desc">{{ p.desc }}</p>
     <div class="entry-meta">
       <span class="entry-actions">
-        {%- if p.shiny_url %}<a href="{{ p.shiny_url }}" target="_blank" rel="noopener noreferrer">{{ "app" if policy else "open app" }} <span class="arrow">↗</span></a>{% endif %}
-        {%- if p.pdf_url %}<a href="{{ p.pdf_url }}" target="_blank" rel="noopener noreferrer">{{ "read" if policy else "pdf" }} <span class="arrow">↗</span></a>{% endif %}
-        {%- if p.r_url %}<a href="{{ p.r_url }}" target="_blank" rel="noopener noreferrer">docs <span class="arrow">↗</span></a>{% endif %}
-        {%- if p.github_url %}<a href="{{ p.github_url }}" target="_blank" rel="noopener noreferrer">code <span class="arrow">↗</span></a>{% endif %}
+        {%- if p.shiny_url %}<a href="{{ p.shiny_url }}" target="_blank" rel="noopener noreferrer">{{ "app" if policy else "open app" }}</a>{% endif %}
+        {%- if p.pdf_url %}<a href="{{ p.pdf_url }}" target="_blank" rel="noopener noreferrer">{{ "read" if policy else "pdf" }}</a>{% endif %}
+        {%- if p.r_url %}<a href="{{ p.r_url }}" target="_blank" rel="noopener noreferrer">docs</a>{% endif %}
+        {%- if p.github_url %}<a href="{{ p.github_url }}" target="_blank" rel="noopener noreferrer">code</a>{% endif %}
       </span>
       {%- if p.links and p.links.length %}
-      <span class="entry-press">in the press
-        {%- for l in p.links %} <a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.name }}</a>{% if not loop.last %}<span class="sep">·</span>{% endif %}{% endfor %}
+      <span class="entry-press">in the press:
+        {%- for l in p.links %} <a href="{{ l.url }}" target="_blank" rel="noopener noreferrer">{{ l.name }}</a>{% if not loop.last %},{% endif %}{% endfor %}
       </span>
       {%- endif %}
     </div>

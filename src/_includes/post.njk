@@ -13,10 +13,6 @@ bodyClass: post
 <div class="post-layout">
   <article class="post-article" data-post-id="{{ page.fileSlug }}">
     <header class="post-header">
-      <p class="post-kicker">
-        <span class="kind">{{ "note" if kind == "note" else "essay" }}</span>
-        {%- if series %} · {{ series }}{% endif %}
-      </p>
       <h1 class="post-title">{{ title }}</h1>
       {%- if description %}
       <p class="post-description">{{ description }}</p>
@@ -25,7 +21,7 @@ bodyClass: post
         <img class="byline-avatar" src="/assets/img/avatar.jpg" alt="" width="34" height="34" decoding="async">
         <p class="byline-text">
           <a class="byline-name" href="/">{{ site.handle }}</a>
-          <span class="byline-meta"><time datetime="{{ page.date | dateToRfc3339 }}">{{ page.date | dateDisplay }}</time> · {{ minutes }} min read</span>
+          <span class="byline-meta"><time datetime="{{ page.date | dateToRfc3339 }}">{{ page.date | dateDisplay }}</time><span>{{ minutes }} min read</span>{% if kind == "note" %}<span>note</span>{% endif %}</span>
         </p>
       </div>
     </header>
@@ -41,7 +37,7 @@ bodyClass: post
     {%- set parts = collections.posts | whereSeries(series) %}
     {%- if parts.length > 1 %}
     <nav class="series" aria-label="series">
-      <p class="series-title">series · {{ series }}</p>
+      <p class="series-title">series: {{ series }}</p>
       <ol>
         {%- for p in parts %}
         <li>{% if p.url == page.url %}<span class="series-current">{{ p.data.title }}</span>{% else %}<a href="{{ p.url }}">{{ p.data.title }}</a>{% endif %}</li>

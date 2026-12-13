@@ -11,6 +11,6 @@ bodyClass: projects
   <p class="page-lede">reports and briefs written for policy audiences.</p>
 
   <ol class="index">
-    {%- for p in policy.project %}{{ entry(p, loop.index, "policy") }}{% endfor %}
+    {%- for p in policy.project %}{{ entry(p, "policy") }}{% endfor %}
   </ol>
 </section>

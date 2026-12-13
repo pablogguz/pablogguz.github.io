@@ -12,11 +12,11 @@ bodyClass: projects
 
   <h2 class="section-label">apps</h2>
   <ol class="index">
-    {%- for p in projects.active %}{{ entry(p, loop.index) }}{% endfor %}
+    {%- for p in projects.active %}{{ entry(p) }}{% endfor %}
   </ol>
 
   <h2 class="section-label">r packages</h2>
   <ol class="index">
-    {%- for p in projects.packages %}{{ entry(p, loop.index) }}{% endfor %}
+    {%- for p in projects.packages %}{{ entry(p) }}{% endfor %}
   </ol>
 </section>

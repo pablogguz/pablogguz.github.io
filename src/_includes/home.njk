@@ -19,7 +19,7 @@ bodyClass: home
 <section class="wrap home-apps">
   <h2 class="section-label">apps</h2>
   {% include "partials/apps-dock.njk" %}
-  <a class="more-link" href="/projects/">all projects →</a>
+  <a class="more-link" href="/projects/">see all projects</a>
 </section>
 
 <section class="wrap home-recent">
@@ -29,10 +29,10 @@ bodyClass: home
     <li class="post-item">
       <a class="post-link" href="{{ post.url }}">
         <span class="post-title">{{ post.data.title }}</span>
-        <span class="post-meta">{{ post.date | dateDisplay }}{% if post.data.kind == "note" %} · note{% endif %}</span>
+        <span class="post-meta">{{ post.date | dateDisplay }}{% if post.data.kind == "note" %}<span class="post-kind">note</span>{% endif %}</span>
       </a>
     </li>
     {%- endfor %}
   </ol>
-  <a class="more-link" href="/blog/">all writing →</a>
+  <a class="more-link" href="/blog/">read the blog</a>
 </section>
