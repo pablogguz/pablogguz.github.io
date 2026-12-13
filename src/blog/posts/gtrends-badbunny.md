@@ -59,7 +59,7 @@ Let's do it. To start with, I show the Hispanic population shares across U.S. st
   <figcaption>Figure 1</figcaption>
   <img src="/img/map_hispanic.png" loading="lazy" style="width: 100%; border: 0px none;"></iframe>
 </figure>
-<!-- <p class="figure-note">Source: 2022 ACS.</a></p> -->
+
 <br>
 
 Now, let's do the same for the popularity of the search term "bad bunny" in the U.S. in 2022:
@@ -69,7 +69,7 @@ Now, let's do the same for the popularity of the search term "bad bunny" in the 
   <figcaption>Figure 2</figcaption>
   <img src="/img/map_badbunny.png" loading="lazy" style="width: 100%; border: 0px none;"></iframe>
 </figure>
-<!-- <p class="figure-note">Source: 2022 ACS.</a></p> -->
+
 <br>
 
 Similar, right?
@@ -81,7 +81,7 @@ We can visualize the relationship between the popularity of the search term "bad
   <figcaption>Figure 3</figcaption>
   <img src="/img/corr_badbunny_hispanic.png" loading="lazy" style="width: 100%; border: 0px none;"></iframe>
 </figure>
-<!-- <p class="figure-note">Source: 2022 ACS.</a></p> -->
+
 <br>
 
 There is one state that is particularly off path: New Mexico (if we were to omit it, then the share of variation explained would go up to 89%). New Mexico has a Hispanic population share of 50%, but the popularity of Bad Bunny in Google searches is only 56% of the most popular point location for the term. 
@@ -96,7 +96,7 @@ The results are shown in <a href="#fig4">Figure 4</a>. The fit is breathtaking: 
   <figcaption>Figure 4</figcaption>
   <img src="/img/corr_pesopluma_mexican.png" loading="lazy" style="width: 100%; border: 0px none;"></iframe>
 </figure>
-<!-- <p class="figure-note">Source: 2022 ACS.</a></p> -->
+
 <br>
 
 # Measuring what matters
@@ -147,19 +147,13 @@ I will leave it here. If you have worked with Google Trends data before and have
 
 <br>
 
-<!-- ::: tip header="Code and data"
-All the code used to produce the analyses in my blog posts (if any) is publicly available in my [blog's code kitchen](https://github.com/pablogguz/blog_posts_code).
-::: -->
-
-
-
 -----------------------------------------------------------------
 
-[^1] However, with some assumptions and creativity, it is possible to come up with proxies for absolute Google search volumnes. See Appendix C in [Stephens-Davidowitz (2015)](https://people.cs.umass.edu/~brenocon/smacss2015/papers/StephensDawidowitz2014.pdf) for more details.
+[^1]: However, with some assumptions and creativity, it is possible to come up with proxies for absolute Google search volumes. See Appendix C in [Stephens-Davidowitz (2015)](https://people.cs.umass.edu/~brenocon/smacss2015/papers/StephensDawidowitz2014.pdf) for more details.
 
-[^2] I identify people with Hispanic/Latino origin in the ACS using the variable ```HISPAN```. More details can be found [here](https://usa.ipums.org/usa-action/variables/HISPAN#description_section).
+[^2]: I identify people with Hispanic/Latino origin in the ACS using the variable ```HISPAN```. More details can be found [here](https://usa.ipums.org/usa-action/variables/HISPAN#description_section).
 
-[^3] One further caveat is that the Google Trends metro areas are custom aggregates and do not correspond to standard metropolitan statistical areas (MSAs) or metropolitan divisions. Due to this, there has been some attempts to map Google Trends metro areas to more granular geographic units, such as [counties in the U.S](https://sites.google.com/view/jacob-schneider/resources).
+[^3]: One further caveat is that the Google Trends metro areas are custom aggregates and do not correspond to standard metropolitan statistical areas (MSAs) or metropolitan divisions. Due to this, there has been some attempts to map Google Trends metro areas to more granular geographic units, such as [counties in the U.S](https://sites.google.com/view/jacob-schneider/resources).
 
 <br>
 

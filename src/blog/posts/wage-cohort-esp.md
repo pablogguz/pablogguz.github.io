@@ -133,18 +133,6 @@ Since the firm size adjustment must be applied to the 2002 survey, the key assum
    <p class="figure-note">Source: Spanish Ministry of Social Security (Estadística de Empresas Inscritas en la Seguridad Social), Spanish Statistical Office (Labour Force Survey and Structure of Earnings Survey) and author's calculations. Note: The scaling factor $M^{\text{size},(s)} = 1 + s_{\text{micro}}^{(s)}(r^{(s)} - 1)$ combines the sex-specific employment share of micro-firms (1-9 employees) with the wage penalty these firms pay relative to larger establishments.</p>
 </figure>
 
-<!-- <div id="table_firmsize">
-<figcaption>Table 2: Scaling factors for micro-firms exclusion</figcaption>
-
-| Sex | Micro-firm share ($s_{\text{micro}}$) | Wage ratio ($r$) | Scaling factor ($M^{\text{size}}$) |
-|-----|---------------------------------------|------------------|-------------------------------------|
-| Both sexes | 21.8% | 0.698 | 0.934 |
-| Males | 22.6% | 0.696 | 0.931 |
-| Females | 20.8% | 0.698 | 0.937 |
-
-<p class="figure-note">Source: Spanish Ministry of Social Security (Estadística de Empresas Inscritas en la Seguridad Social), Spanish Statistical Office (Labour Force Survey and Structure of Earnings Survey) and author's calculations.</p>
-</div> -->
-
 With these two adjustments in place, we are ready to proceed with the Lexis expansion as described above. 
 
 ### Cohorts and indexing

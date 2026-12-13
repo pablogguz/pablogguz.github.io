@@ -217,7 +217,7 @@ Sadly, the integration of Stata with VSCode and Quarto is far from perfect, spec
 
 # Troubleshooting
 
-In case you are finding problems with your setup, you should verify your installations and ensure that the Jupyter kernel is correctly set up and recognnized by your system.
+In case you are finding problems with your setup, you should verify your installations and ensure that the Jupyter kernel is correctly set up and recognized by your system.
 
 To check if Quarto is installed and determine its version, open your command prompt (or terminal on macOS and Linux) and enter the following command:
 

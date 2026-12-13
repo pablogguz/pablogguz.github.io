@@ -12,7 +12,7 @@ outdate_alert_days: 365
 <br>
 
 ::: quote cite="Robert F. Kennedy"
-*GDP measures everything, in short, except that which makes life worthwile*
+*GDP measures everything, in short, except that which makes life worthwhile*
 :::
 
 A brilliant surgeon has five patients, each in need of a different organ transplant. All five will die without these transplants, and suitable organs are not available. In the next room, there is a healthy person who came in for a routine checkup. The surgeon knows they could use this person’s organs to save the five patients. No one would ever suspect the cause of the healthy person's demise.
@@ -136,7 +136,7 @@ For the sake of rigor, we should look at studies with quasi-experimental designs
 
 As we saw in <a href="#fig2">Figure 2</a>, the effects of income on wellbeing are also non-linear. You probably have come across media articles arguing that, beyond a certain income threshold, the marginal effect of income on wellbeing is virtually zero. This is pretty much based on the (now sort of old) paper by [Kahneman and Deaton (2010)](https://doi.org/10.1073/pnas.1011492107), who use data for the U.S. and find that the relationship between income and _emotional wellbeing_ is log-linear up to an annual income of $75,000, but flattens out beyond that point. The idea is that further increases in income do not necessarily improve the individual's ability to engage in activities that are most important for their emotional wellbeing, such as spending time with friends and family, or having better health.
 
-However, a key thing to note is that here we are looking at *hedonic* measures of wellbeing. Specifically, they use the average of three dicotomous, binary measures of positive affect (happiness, enjoyment, and frequent smiling and laughter) and the average of two binary measures of negative affect or "blue" states (worry and sadness). In contrast, the authors find that the relationship between income and _evaluative_ wellbeing (i.e., what we have been referring to as life satisfaction or general happiness) shows no sign of satiation, at least to an amount over $160,000 per year. 
+However, a key thing to note is that here we are looking at *hedonic* measures of wellbeing. Specifically, they use the average of three dichotomous, binary measures of positive affect (happiness, enjoyment, and frequent smiling and laughter) and the average of two binary measures of negative affect or "blue" states (worry and sadness). In contrast, the authors find that the relationship between income and _evaluative_ wellbeing (i.e., what we have been referring to as life satisfaction or general happiness) shows no sign of satiation, at least to an amount over $160,000 per year. 
 
 Things got interesting when [Killingsworth (2021)](https://doi.org/10.1073/pnas.2016976118) revisited this question and found that, conversely, hedonic wellbeing *does* rise with income well above the $75,000 per year threshold. The main argument of this paper is that the discrepancy with the original results might be explained by differences in the variable definitions: on top of just using binary variables (which are able to capture less variation), [Kahneman and Deaton (2010)](https://doi.org/10.1073/pnas.1011492107) results are based on retrospective survey responses, which are subject to recall bias. Instead, [Killingsworth (2021)](https://doi.org/10.1073/pnas.2016976118) uses large-scale real-time data collected through a smartphone app and a continuous scale to measure experienced wellbeing, finding that the latter increases linearly with log-income with no satiation point.
 
@@ -158,16 +158,11 @@ To see this, consider the example of a pass-or-fail math test, consisting of que
 
 # What's next?
 
-In this post, I have briefly introduced the concept of wellbeing in the context of policy research, and disucssed the role of income in determining wellbeing. We have seen that, while income is an important driver of overall life satisfaction, its effects are typically overstated.
+In this post, I have briefly introduced the concept of wellbeing in the context of policy research, and discussed the role of income in determining wellbeing. We have seen that, while income is an important driver of overall life satisfaction, its effects are typically overstated.
 
 On a more general note, the truth is that we humans are not very good at predicting what makes us happy and fulfilled. In future posts, I will use microdata from large-scale household surveys to explore the determinants of individual wellbeing, and discuss how simple frameworks can be used to inform and design better policies (and, perhaps more importantly, to avoid bad ones).
 
 <br>
-
-<!-- ::: tip header="Code and data"
-All the code used to produce the analyses in my blog posts (if any) is publicly available in my [blog's code kitchen](https://github.com/pablogguz/blog_posts_code).
-::: -->
-
 
 -----------------------------------------------------------------
 

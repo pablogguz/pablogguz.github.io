@@ -67,14 +67,6 @@ $$s_{infant}(p,t) = 1 - 0.5 \times m(0,p,t)$$
 
 where $m(0,p,t)$ is the mortality rate for age 0 in province $p$ during year $t$. The 0.5 multiplier reflects that, on average, newborns are exposed to mortality risk for approximately half a year before reaching the January 1st reference date.
 
-<!-- In practical terms, I implement this as follows:
--  I project the NBF population forward using only births and deaths, $NBF_{projected}(a,t)$
--  I compare the total population projection with INE's official projections (which includes migration): $M(t) = N_{official}(t) - N_{projected}(t)$
-
-The NBF projection is therefore given by:
-
-$$NBF_{adjusted}(a,t) = NBF_{projected}(a,t) \times \frac{N_{official}(a,t)}{N_{projected}(a,t)}$$ -->
-
 ## Modeling births to foreign-born mothers
 
 To project future demographic patterns accurately, we need some assumption(s) on how the proportion of births to foreign-born mothers will evolve over time. In particular, this key parameter isn't static but fluctuates in response to changes in the foreign-born female population. One simple way to think about it is using a **linear regression model that links the share of foreign-born women in a province to the percentage of births to foreign-born mothers in that same province**:
@@ -119,7 +111,7 @@ $$\widehat{\Phi_{FB}}(p,t)= \widehat{\alpha_p} + \widehat{\beta} \times \gamma(p
 
 At the start of the projection, we need the counts of NBF and NBNM individuals by age and province — a level of detail INE does not publish. To establish a coherent baseline, I draw on ECEPOV 2021-microdata and proceed as follows.
 
-First, I classify every repsondent in the ECEPOV-2021 sample into one of three groups: (1) native-born individuals with a foreign-born mother (NBF), (2) native-born individuals with a native-born mother (NBNM), and (3) foreign-born individuals (FB). For all individuals born in Spain with unknown maternal birthplace, I follow a deliberatively conservative approach and classify them as having native-born mothers to avoid overestimating the size of the NBF group. Thus, the results presented here should be interpreted as a *lower bound* on the number of second-generation immigrants.
+First, I classify every respondent in the ECEPOV-2021 sample into one of three groups: (1) native-born individuals with a foreign-born mother (NBF), (2) native-born individuals with a native-born mother (NBNM), and (3) foreign-born individuals (FB). For all individuals born in Spain with unknown maternal birthplace, I follow a deliberatively conservative approach and classify them as having native-born mothers to avoid overestimating the size of the NBF group. Thus, the results presented here should be interpreted as a *lower bound* on the number of second-generation immigrants.
 
 Now, remember that the goal is to produce population counts as of January 1 each year, but the fieldwork for ECEPOV was conducted in mid-2021. To simplify things, I treat the survey snapshot as if it were taken on January 1, 2022, and then project forward two full years of births and deaths to reach January 1, 2024 using the model described above. This generates preliminary age $\times$ province estimates for each subgroup of interest (NBF and NBNM), reflecting how populations would have evolved absent migration.
 
@@ -130,20 +122,6 @@ $$NBF(p,a,2024) = \frac{\widehat NBF^{ECEPOV}(p,a,2024)}{\widehat N^{ECEPOV}(p,a
 and similarly for NBNM. Essentially, this rescaling preserves the relative proportions from the survey estimates.
 
 Since the total number of NBF and NBNM individuals in each age $\times$ province cell at baseline are now defined, we have all the necessary data to project both populations forward. However, it is important to note that at every intermediate at every step of the projection — both in establishing the baseline and in year-to-year changes — the absolute numbers of NBF and NBNM individuals remain misaligned with INE's official native-born population totals. This stems from two factors: (1) small differences between the native-born population shares in the ECEPOV survey and the true native-born shares in the population in 2021, and (2) the fact that the births-and-deaths projections model abstracts from migration flows. To correct for this, in the next step I re-anchor NBF and NBNM sums to INE’s native-born margins in every province and year using a scaling factor that absorbs any aggregate bias in absolute levels. Intuitively, what persists into the projection is the *within-native* age $\times$ province ratio of NBF to NBNM individuals, which becomes the true driver of the second-generation relative shares.
-
-<!-- To calculate the relative population shares of NBF and NBNM individuals at baseline (2024), I simply apply the same algorithm to pre-baseline years (2021-2023) using the ECEPOV-2021 data, adding the historical numbers of births to foreign-born mothers. Let 
-
-$$\widehat{NBF}^{ECEPOV}(p,a,2024)$$  
-
-$$\widehat{NBNM}^{ECEPOV}(p,a,2024)$$ 
-
-be the population of NBF and NBNM individuals in 2024 projected forward from the ECEPOV-2021 data, respectively. Then:
-
-$$\widehat{NBF}(p,a,2024) = \frac{\widehat{NBF}^{ECEPOV}(p,a,2024)}{\widehat{N}^{ECEPOV}(p,a,2024)} \times N(p,a,2024)$$
-
-$$\widehat{NBNM}(p,a,2024) = \frac{\widehat{NBNM}^{ECEPOV}(p,a,2024)}{\widehat{N}^{ECEPOV}(p,a,2024)} \times N(p,a,2024)$$
-
-where $\widehat{N}^{ECEPOV}(p,a,2024)$ is the total population in 2024 projected forward from the ECEPOV-2021 data, and $N(p,a,2024)$ is the total population for each province and age group in 2024 from INE's official projections. Since the total number of NBF and NBNM individuals in each age $\times$ province cell at the start of the projection period are now defined, we have all the necessary data to project both populations forward. -->
 
 ## Handling migration 
 
@@ -186,17 +164,7 @@ $$\boxed{NBF(p,t) = \widehat{NBF}(p,t) \times \lambda_{Native}(p,t)}$$
 
 By anchoring in this way at each projection step, I eliminate any level distortions arising both from the initial two-year projection of ECEPOV-derived shares to the January 1 2024 baseline and from each subsequent year-to-year update, and ensure the NBF and NBNM totals match the native-born population from INE's official projections. 
 
-<!-- ## Final adjustments
 
-After calculating the natural population dynamics, I apply the migration adjustment by comparing our projected totals with INE's official projections:
-
-$$\lambda(p,t+1) = \frac{N(p,t+1)}{\sum_{a} \hat{N}(p,a,t+1)}$$
-
-$$NBF_{\text{adjusted}}(a,t) = \sum_{a} \widehat{NBF}(p,a,t+1) \times \lambda(p,t+1)$$ -->
-
-<!-- Finally, we calculate the share of native-born with foreign-born mothers in each province:
-
-$$Share_{NBF}(p,t+1) = \frac{NBF_{\text{adjusted}}(a,t)}{N(p,t+1)}$$ -->
 
 # Results 
 
@@ -215,8 +183,6 @@ In Southern provinces like Córdoba, Jaén, and Badajoz — areas with tradition
 
 In Spain's most economically vital and populous areas, the native-origin population will be close to becoming a minority in less than 15 years. Absent any major shifts in migration patterns, the municipalities of Madrid and Barcelona will transform into multicultural hubs more reminiscent of London or New York than the Spain of previous generations.[^2]
 
-<!-- However, the patterns will vary significantly across provinces (<a href="#fig2">Figure 2</a>). Echoing Spanish history, it appears the country will be once again divided into two distinct realities, though this time along demographic (rather than ideological) lines. Provinces like Córdoba, Jaén or Badajoz will maintain their traditional demographic composition, with native-born individuals with native-born mothers still comprising around 80% of the population by 2039. Meanwhile, coastal and economic hubs like Madrid, Barcelona, Girona, and the Balearic Islands are headed toward a fundamentally different composition, where immigrant and second-generation populations will approach or exceed 50% of the total population. -->
-
 <figure id="fig2">
   <figcaption>Figure 2 </figcaption>
   <img src="/img/native_share_dumbbell.png" loading="lazy" style="width: 100%; border: 0px none;"></iframe>
@@ -234,9 +200,7 @@ At this point, you might be wondering how well these projections align with othe
 
 While it is tricky to validate the long-term projections against other estimates since the latter are simply not available (or at least I am not aware of any of them), we can still cross-check the estimates at the 2024 baseline against historical data. In particular, since 2021, Eurostat has been publishing data on population totals for different segments of the working-age population by migration group (see [here](https://ec.europa.eu/eurostat/databrowser/view/lfsa_pgaccpm__custom_16608096/default/table?lang=en&page=time:2021)). In 2024, Eurostat reports that native-born individuals with at least one foreign-born parent (they don’t break out figures for foreign-born mothers alone) constitute 3.80% of Spain's working-age population. To be extremely tedious, I recalculated my projections using the same definition — either parent foreign-born rather than just mothers — and obtained 3.75% for the same year. This is a difference of only 0.05 percentage points relative to official counts, which is well within the margin of error.
 
-<!-- If we compare the 2024 projection of working-age native-born individuals with foreign-born mothers (2.6%) with Eurostat's figures for working-age native-born individuals with at least one foreign-born parent in that same year (3.80%), the alignment is quite reasonable given the definitional gap (remember that I only track foreign-born mothers rather than either parent being foreign-born -- hence the lower figure in the projections). To be extremely tedious, I checked the numbers in the projection if I had used either parent being foreign-born instead of just the mother, and I get 3.75% for 2024. This is a difference of only 0.05 percentage points relative to official counts, which is well within the margin of error. -->
 
-<!-- That said, let me finally note that no forecasting exercise is perfect, and obsessing over the third decimal place risks giving a false sense of precision. I like to think about this type of analysis as a tool for framing plausible scenarios, not a contest to nail the exact numbers. If results are within a reasonable ballpark and transparently derived, they have done their job — providing the public with a quantitative foundation for discussing deeper questions that these simple mechanical exercises cannot answer on their own. -->
 
 # Conclusion 
 
