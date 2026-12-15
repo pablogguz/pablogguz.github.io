@@ -199,8 +199,8 @@ html.dark .icon-sun { display: none; }
 .home-intro { padding-top: 3rem; }
 .avatar {
   display: block;
-  width: 56px;
-  height: 56px;
+  width: 96px;
+  height: 96px;
   margin-bottom: 1.5rem;
   object-fit: cover;
   border-radius: 50%;
