@@ -527,12 +527,8 @@ html.dark .post-thumb img { filter: brightness(0.9); }
   text-wrap: balance;
 }
 .post-description { margin: 0 0 0.9rem; font-size: 1.06rem; color: var(--ink-2); }
-.post-byline { display: flex; align-items: center; gap: 0.75rem; margin-top: 1.3rem; }
-.byline-avatar { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--line); }
-.byline-text { margin: 0; display: flex; flex-direction: column; line-height: 1.4; }
-.byline-name { font-size: 0.8rem; font-weight: 500; color: var(--ink); text-decoration: none; }
-.byline-name:hover { color: var(--accent); }
-.byline-meta { display: flex; gap: 0.75rem; font-size: 0.78rem; font-variant-numeric: tabular-nums; color: var(--ink-3); }
+/* the date and reading time; no author line, since every post is his */
+.post-byline { display: flex; gap: 0.75rem; margin: 1rem 0 0; font-size: 0.85rem; font-variant-numeric: tabular-nums; color: var(--ink-3); }
 
 /* the contents carry the section numbers too */
 .toc-aside > nav > ol, .toc-inline > ol { counter-reset: toc; }

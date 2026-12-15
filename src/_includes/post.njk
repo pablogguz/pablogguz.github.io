@@ -17,13 +17,7 @@ bodyClass: post
       {%- if description %}
       <p class="post-description">{{ description }}</p>
       {%- endif %}
-      <div class="post-byline">
-        <img class="byline-avatar" src="/assets/img/avatar.jpg" alt="" width="34" height="34" decoding="async">
-        <p class="byline-text">
-          <a class="byline-name" href="/">{{ site.handle }}</a>
-          <span class="byline-meta"><time datetime="{{ page.date | dateToRfc3339 }}">{{ page.date | dateDisplay }}</time><span>{{ minutes }} min read</span>{% if kind == "note" %}<span>note</span>{% endif %}</span>
-        </p>
-      </div>
+      <p class="post-byline"><time datetime="{{ page.date | dateToRfc3339 }}">{{ page.date | dateDisplay }}</time><span>{{ minutes }} min read</span>{% if kind == "note" %}<span>note</span>{% endif %}</p>
     </header>
 
     {%- if doAlert %}
