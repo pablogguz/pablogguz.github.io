@@ -5,7 +5,7 @@ bodyClass: home
 {#- the whole bio (index.md) and the links, then the apps panel straight
     after it, then the writing -#}
 <section class="wrap home-intro">
-  <img class="avatar" src="/assets/img/avatar-3803-crew-neck.png" alt="" width="96" height="96" loading="eager" decoding="async">
+  <img class="avatar" src="{{ '/assets/img/avatar-3803-crew-neck.png' | avatar }}" alt="" width="96" height="96" loading="eager" decoding="async">
   <div class="prose home-prose">
     {{ content | safe }}
   </div>

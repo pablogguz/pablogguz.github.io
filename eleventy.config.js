@@ -1,4 +1,6 @@
-import { readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
+import { dirname, join } from "node:path";
+import sharp from "sharp";
 import rssPlugin from "@11ty/eleventy-plugin-rss";
 import syntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import markdownIt from "markdown-it";
@@ -367,6 +369,53 @@ export default function (eleventyConfig) {
     const m = /<img\b[^>]*\bsrc=["']([^"']+)["']/i.exec(String(html || ""));
     const src = m ? m[1] : String(cover || "");
     return siteUrl && src.startsWith(siteUrl) ? src.slice(siteUrl.length) : src;
+  });
+  // smaller copies of the site's pictures, made while the site builds, so no
+  // page loads an original (the post pictures run up to 3 MB and 4500px):
+  //  - web: every PNG or JPEG inside a post, as a WebP at most 1600px wide
+  //    (the column is 640px; the zoom still has room), by the transform below;
+  //  - thumb: the blog list's tile (64px, 52px on phones), cropped square to
+  //    160px;
+  //  - avatar: the homepage photo (96px), cropped square to 192px;
+  //  - ogImage: the picture on a link preview (WhatsApp, X, LinkedIn…),
+  //    cropped to 1200x630 as a JPEG of ~100 KB; WhatsApp skips a preview
+  //    image much over 600 KB;
+  //  - ogImageWhole: the same for a chart, which must not be cropped: scaled
+  //    to fit 1200px and kept a PNG.
+  // The originals stay in src/ and at their old URLs. The filters only name
+  // the file; the files are written once the build is done (eleventy.after),
+  // since a Nunjucks macro cannot wait on an async filter. A copy is remade
+  // only when its picture is newer.
+  const sizes = {
+    web: { dir: "web", ext: "webp", make: (img) => img.resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 85 }) },
+    thumb: { dir: "thumbs", ext: "webp", make: (img) => img.resize(160, 160, { fit: "cover" }).webp({ quality: 82 }) },
+    avatar: { dir: "avatar", ext: "webp", make: (img) => img.resize(192, 192, { fit: "cover" }).webp({ quality: 85 }) },
+    ogImage: { dir: "og", ext: "jpg", make: (img) => img.resize(1200, 630, { fit: "cover" }).jpeg({ quality: 82, mozjpeg: true }) },
+    ogImageWhole: { dir: "share", ext: "png", make: (img) => img.resize(1200, 1200, { fit: "inside", withoutEnlargement: true }).png({ compressionLevel: 9 }) },
+  };
+  const copies = new Map();
+  const copy = (name) => (src) => {
+    const size = sizes[name];
+    const file = typeof src === "string" && src.startsWith("/") ? join("src", src) : "";
+    if (!file || !existsSync(file)) return src;
+    const url = `/img/${size.dir}/${src.slice(1).replace(/\.[^./]+$/, "").replace(/[^a-z0-9_-]+/gi, "-")}.${size.ext}`;
+    copies.set(url, { file, size });
+    return url;
+  };
+  for (const name of ["thumb", "avatar", "ogImage", "ogImageWhole"]) eleventyConfig.addFilter(name, copy(name));
+  const webCopy = copy("web");
+  eleventyConfig.addTransform("post-pictures", function (html) {
+    const url = this.page.url || "";
+    if (!(this.page.outputPath || "").endsWith(".html") || !url.startsWith("/blog/") || url === "/blog/") return html;
+    return html.replace(/(<img\b[^>]*?\bsrc=")(\/img\/[^"]+\.(?:png|jpe?g))(")/gi, (m, a, src, b) => a + webCopy(src) + b);
+  });
+  eleventyConfig.on("eleventy.after", async ({ directories }) => {
+    await Promise.all([...copies].map(async ([url, { file, size }]) => {
+      const out = join(directories.output, url);
+      if (existsSync(out) && statSync(out).mtimeMs >= statSync(file).mtimeMs) return;
+      mkdirSync(dirname(out), { recursive: true });
+      await size.make(sharp(file)).toFile(out);
+    }));
   });
   // posts (newest first) -> [{ year, posts }], for the year groups on /blog/
   eleventyConfig.addFilter("byYear", (posts) => {
