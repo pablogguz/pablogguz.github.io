@@ -376,7 +376,6 @@ export default function (eleventyConfig) {
   //    (the column is 640px; the zoom still has room), by the transform below;
   //  - thumb: the blog list's tile (64px, 52px on phones), cropped square to
   //    160px;
-  //  - avatar: the homepage photo (96px), cropped square to 192px;
   //  - ogImage: the picture on a link preview (WhatsApp, X, LinkedIn…),
   //    cropped to 1200x630 as a JPEG of ~100 KB; WhatsApp skips a preview
   //    image much over 600 KB;
@@ -389,7 +388,6 @@ export default function (eleventyConfig) {
   const sizes = {
     web: { dir: "web", ext: "webp", make: (img) => img.resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 85 }) },
     thumb: { dir: "thumbs", ext: "webp", make: (img) => img.resize(160, 160, { fit: "cover" }).webp({ quality: 82 }) },
-    avatar: { dir: "avatar", ext: "webp", make: (img) => img.resize(192, 192, { fit: "cover" }).webp({ quality: 85 }) },
     ogImage: { dir: "og", ext: "jpg", make: (img) => img.resize(1200, 630, { fit: "cover" }).jpeg({ quality: 82, mozjpeg: true }) },
     ogImageWhole: { dir: "share", ext: "png", make: (img) => img.resize(1200, 1200, { fit: "inside", withoutEnlargement: true }).png({ compressionLevel: 9 }) },
   };
@@ -402,7 +400,7 @@ export default function (eleventyConfig) {
     copies.set(url, { file, size });
     return url;
   };
-  for (const name of ["thumb", "avatar", "ogImage", "ogImageWhole"]) eleventyConfig.addFilter(name, copy(name));
+  for (const name of ["thumb", "ogImage", "ogImageWhole"]) eleventyConfig.addFilter(name, copy(name));
   const webCopy = copy("web");
   eleventyConfig.addTransform("post-pictures", function (html) {
     const url = this.page.url || "";
