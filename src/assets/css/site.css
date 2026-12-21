@@ -213,7 +213,7 @@ html.dark .icon-sun { display: none; }
 .home-intro .home-prose > p:first-child::after { content: " "; }
 .home-intro .home-prose > p:nth-child(3) { margin-top: 0.75rem; }
 
-/* the apps panel: nine icons on hairline tiles; the one under the pointer
+/* the apps panel: icons on hairline tiles; the one under the pointer
    (or focus) lifts, gets the accent dot, and brings its name, description
    and press into the caption below. With a mouse an icon opens its app; on
    a touch screen the first tap shows the caption and the second opens it.
@@ -280,7 +280,7 @@ html.dark .dock-app.on .tile { box-shadow: 0 12px 20px -12px rgba(0, 0, 0, 0.9);
 }
 .cap-name a:hover .u { background-size: 100% 1px; }
 
-@media (max-width: 560px) {
+@media (max-width: 620px) {
   .dock-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 0.5rem; justify-items: center; padding: 1rem 0.75rem 0.75rem; }
   .cap { padding: 1rem 1rem 1.25rem; }
 }

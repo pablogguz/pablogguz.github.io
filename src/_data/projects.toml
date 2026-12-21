@@ -24,6 +24,15 @@ links = [
 # ========================================
 
 [[active]]
+name = "Cohorte"
+desc = "An independent research initiative studying the past, present and future of Spain’s population"
+tags = []
+icon = "/img/favicons/cohorte.svg"
+icon_dark = "/img/favicons/cohorte-dark.svg"
+shiny_url = "https://cohorte.es/"
+links = []
+
+[[active]]
 name = "WikiBarrio"
 desc = "An interactive visualization tool to explore neighborhood-level socio-demographic data from Spain"
 tags = []
