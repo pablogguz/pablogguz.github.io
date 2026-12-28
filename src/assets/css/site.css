@@ -194,21 +194,20 @@ html.dark .icon-sun { display: none; }
 .footer-heart svg { vertical-align: -0.125em; }
 .footer-disclaimer { margin: 0.5rem 0 0; max-width: 36rem; font-size: 0.75rem; line-height: 1.6; }
 
-/* One place per visit. Keep the whole scene on the homepage and use the
-   canopy in Aranjuez or the reflections on the Thames on the inner pages. */
+/* One place per visit. Inner pages show the canopy in Aranjuez or
+   the plane trees and lamps along the South Bank. */
 :root {
   --aranjuez: url("/assets/img/views/aranjuez-day.webp");
-  --london: url("/assets/img/views/london-day.webp");
+  --london: url("/assets/img/views/south-bank-day.webp");
   --painting: var(--aranjuez);
 }
 html.dark {
   --aranjuez: url("/assets/img/views/aranjuez-night.webp");
-  --london: url("/assets/img/views/london-night.webp");
+  --london: url("/assets/img/views/south-bank-night.webp");
 }
 html[data-place="london"] {
   --painting: var(--london);
-  --sky: 11%;
-  --detail-position: bottom;
+  --detail-position: 19%;
 }
 
 @media screen {
@@ -221,7 +220,7 @@ html[data-place="london"] {
   body.home::before {
     aspect-ratio: 2.15;
     background: linear-gradient(transparent 55%, var(--paper)),
-                var(--painting) center var(--sky, 70%) / cover no-repeat;
+                var(--painting) center 70% / cover no-repeat;
   }
   body:not(.home, .artwork)::before {
     --detail-height: clamp(3.75rem, 8vw, 5rem);
@@ -235,12 +234,12 @@ html[data-place="london"] {
 @media screen and (min-width: 30rem) {
   :root {
     --aranjuez: url("/assets/img/views/aranjuez-day-wide.webp");
-    --london: url("/assets/img/views/london-day-wide.webp");
+    --london: url("/assets/img/views/south-bank-day-wide.webp");
     --painting-ratio: 3 / 1;
   }
   html.dark {
     --aranjuez: url("/assets/img/views/aranjuez-night-wide.webp");
-    --london: url("/assets/img/views/london-night-wide.webp");
+    --london: url("/assets/img/views/south-bank-night-wide.webp");
   }
   body:not(.artwork)::before {
     /* Ease the sides into the paper as space opens up beyond the image. */
@@ -255,14 +254,12 @@ html[data-place="london"] {
     aspect-ratio: 5;
     background: var(--side-fade),
                 linear-gradient(transparent 65%, color-mix(in srgb, var(--paper) 7%, transparent) 78%, var(--paper)),
-                var(--painting) center var(--sky, 50%) / max(34.5rem, 100% - 2 * var(--bleed)) auto no-repeat;
+                var(--painting) center / max(34.5rem, 100% - 2 * var(--bleed)) auto no-repeat;
   }
   /* Keep buildings outside the detail even on narrow tablets. */
   body:not(.home, .artwork)::before {
     --detail-width: calc(11.5 * var(--detail-height));
   }
-  /* Keep the tip of the clock tower in frame on the widest crop. */
-  html[data-place="london"] { --sky: 39%; }
 }
 @media (forced-colors: active) {
   body::before { display: none; }
@@ -272,7 +269,7 @@ html[data-place="london"] {
 .artwork figure { margin: 2rem 0 3rem; }
 .artwork figure [role="img"] { aspect-ratio: var(--painting-ratio, 3 / 2); background-size: cover; }
 .artwork .aranjuez { background-image: var(--aranjuez); }
-.artwork .london { background-image: var(--london); }
+.artwork .london { --painting-ratio: 3 / 1; background-image: var(--london); }
 .artwork figcaption { margin-top: 0.75rem; font-size: 0.9rem; }
 .artwork small { color: var(--ink-2); }
 .artwork small a { color: inherit; }
