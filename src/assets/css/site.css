@@ -218,7 +218,7 @@ html[data-place="london"] {
     margin: 0 auto;
   }
   body.home::before {
-    aspect-ratio: 2.15;
+    aspect-ratio: 2.26;
     background: linear-gradient(transparent 55%, var(--paper)),
                 var(--painting) center 70% / cover no-repeat;
   }
@@ -250,11 +250,11 @@ html[data-place="london"] {
     --side-fade: linear-gradient(to right, var(--paper) var(--bleed), transparent var(--edge), transparent calc(100% - var(--edge)), var(--paper) calc(100% - var(--bleed)));
   }
   body.home::before {
-    min-height: 10rem;
-    aspect-ratio: 5;
+    min-height: 9.5rem;
+    aspect-ratio: 5.26;
     background: var(--side-fade),
                 linear-gradient(transparent 65%, color-mix(in srgb, var(--paper) 7%, transparent) 78%, var(--paper)),
-                var(--painting) center / max(34.5rem, 100% - 2 * var(--bleed)) auto no-repeat;
+                var(--painting) center 47% / max(34.5rem, 100% - 2 * var(--bleed)) auto no-repeat;
   }
   /* Keep buildings outside the detail even on narrow tablets. */
   body:not(.home, .artwork)::before {
