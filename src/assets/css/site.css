@@ -195,19 +195,21 @@ html.dark .icon-sun { display: none; }
 .footer-disclaimer { margin: 0.5rem 0 0; max-width: 36rem; font-size: 0.75rem; line-height: 1.6; }
 
 /* One place per visit. Inner pages show the canopy in Aranjuez or
-   the plane trees and lamps along the South Bank. */
+   the reflections beneath the Golden Jubilee footbridge. */
 :root {
-  --aranjuez: url("/assets/img/views/aranjuez-day.webp");
-  --london: url("/assets/img/views/south-bank-day.webp");
+  --aranjuez: url("/assets/img/views/impressions/aranjuez-day.webp");
+  --london: url("/assets/img/views/impressions/golden-jubilee-close-day.webp");
   --painting: var(--aranjuez);
 }
 html.dark {
-  --aranjuez: url("/assets/img/views/aranjuez-night.webp");
-  --london: url("/assets/img/views/south-bank-night.webp");
+  --aranjuez: url("/assets/img/views/impressions/aranjuez-night.webp");
+  --london: url("/assets/img/views/impressions/golden-jubilee-close-night.webp");
 }
 html[data-place="london"] {
   --painting: var(--london);
-  --detail-position: 19%;
+  --panorama-position: 35%;
+  --detail-position: bottom;
+  --detail-width: 44rem; /* Keep the bridge piers above the mobile crop. */
 }
 
 @media screen {
@@ -224,22 +226,21 @@ html[data-place="london"] {
   }
   body:not(.home, .artwork)::before {
     --detail-height: clamp(3.75rem, 8vw, 5rem);
-    --detail-width: 23rem;
     height: var(--detail-height);
     background: var(--side-fade, none),
                 linear-gradient(transparent 18%, var(--paper)),
-                var(--painting) center var(--detail-position, top) / max(var(--detail-width), 100% - 2 * var(--bleed, 0px)) auto no-repeat;
+                var(--painting) center var(--detail-position, top) / max(var(--detail-width, 23rem), 100% - 2 * var(--bleed, 0px)) auto no-repeat;
   }
 }
 @media screen and (min-width: 30rem) {
   :root {
-    --aranjuez: url("/assets/img/views/aranjuez-day-wide.webp");
-    --london: url("/assets/img/views/south-bank-day-wide.webp");
+    --aranjuez: url("/assets/img/views/impressions/aranjuez-day-wide.webp");
+    --london: url("/assets/img/views/impressions/golden-jubilee-close-day-wide.webp");
     --painting-ratio: 3 / 1;
   }
   html.dark {
-    --aranjuez: url("/assets/img/views/aranjuez-night-wide.webp");
-    --london: url("/assets/img/views/south-bank-night-wide.webp");
+    --aranjuez: url("/assets/img/views/impressions/aranjuez-night-wide.webp");
+    --london: url("/assets/img/views/impressions/golden-jubilee-close-night-wide.webp");
   }
   body:not(.artwork)::before {
     /* Ease the sides into the paper as space opens up beyond the image. */
@@ -254,7 +255,11 @@ html[data-place="london"] {
     aspect-ratio: 5.26;
     background: var(--side-fade),
                 linear-gradient(transparent 65%, color-mix(in srgb, var(--paper) 7%, transparent) 78%, var(--paper)),
-                var(--painting) center 47% / max(34.5rem, 100% - 2 * var(--bleed)) auto no-repeat;
+                var(--painting) center var(--panorama-position, 47%) / max(34.5rem, 100% - 2 * var(--bleed)) auto no-repeat;
+  }
+  /* Use a little of the side fade to fit the rooftops and river together. */
+  html[data-place="london"] body.home::before {
+    --bleed: calc(var(--edge) * 0.3);
   }
   /* Keep buildings outside the detail even on narrow tablets. */
   body:not(.home, .artwork)::before {
