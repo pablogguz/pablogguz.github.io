@@ -2,6 +2,7 @@
   <div class="wrap">
     <div class="footer-row">
       <span>{{ site.footer.copyright }} <span class="footer-heart" role="img" aria-label="love">{% icon "heart" %}</span> © {% year %}</span>
+      {% if bodyClass != "artwork" %}<a href="/artwork/">artwork</a>{% endif %}
     </div>
     <p class="footer-disclaimer">{{ site.footer.disclaimer }}</p>
   </div>

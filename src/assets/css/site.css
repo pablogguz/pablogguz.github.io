@@ -15,7 +15,7 @@
   --paper-2: #f2f2f0;
   --ink: #0b0b0c;
   --ink-2: #4a4a50;
-  --ink-3: #75757b;
+  --ink-3: #6e6e74;
   --line: #e7e7e4;
   --line-2: #d4d4d0;
   --accent: #2b50ff;      /* cobalt */
@@ -44,7 +44,7 @@ html.dark {
   --paper-2: #151517;
   --ink: #ededee;
   --ink-2: #a6a6ad;
-  --ink-3: #7c7c83;
+  --ink-3: #808087;
   --line: #1f1f22;
   --line-2: #2e2e33;
   --accent: #8098ff;
@@ -181,7 +181,8 @@ html.dark .icon-sun { display: none; }
 }
 
 .site-footer {
-  margin-top: 5rem;
+  width: min(100%, var(--measure) + 2 * var(--gutter));
+  margin: 5rem auto 0;
   padding: 1.5rem 0 2.75rem;
   border-top: 1px solid var(--line);
   color: var(--ink-3);
@@ -193,25 +194,112 @@ html.dark .icon-sun { display: none; }
 .footer-heart svg { vertical-align: -0.125em; }
 .footer-disclaimer { margin: 0.5rem 0 0; max-width: 36rem; font-size: 0.75rem; line-height: 1.6; }
 
+/* One place per visit. Keep the whole scene on the homepage and use the
+   canopy in Aranjuez or the reflections on the Thames on the inner pages. */
+:root {
+  --aranjuez: url("/assets/img/views/aranjuez-day.webp");
+  --london: url("/assets/img/views/london-day.webp");
+  --painting: var(--aranjuez);
+}
+html.dark {
+  --aranjuez: url("/assets/img/views/aranjuez-night.webp");
+  --london: url("/assets/img/views/london-night.webp");
+}
+html[data-place="london"] {
+  --painting: var(--london);
+  --sky: 15%;
+  --detail-position: bottom;
+}
+
+@media screen {
+  body:not(.artwork)::before {
+    content: "";
+    pointer-events: none;
+    width: 100%;
+    margin: 0 auto;
+  }
+  body.home::before {
+    aspect-ratio: 1.9;
+    background: linear-gradient(transparent 55%, var(--paper)),
+                var(--painting) center var(--sky, 70%) / cover no-repeat;
+  }
+  body:not(.home, .artwork)::before {
+    --detail-height: clamp(3.75rem, 8vw, 5rem);
+    --detail-width: 23rem;
+    height: var(--detail-height);
+    background: var(--side-fade, none),
+                linear-gradient(transparent 18%, var(--paper)),
+                var(--painting) center var(--detail-position, top) / max(var(--detail-width), 100% - 2 * var(--bleed, 0px)) auto no-repeat;
+  }
+}
+@media screen and (min-width: 30rem) {
+  :root {
+    --aranjuez: url("/assets/img/views/aranjuez-day-wide.webp");
+    --london: url("/assets/img/views/london-day-wide.webp");
+    --painting-ratio: 3 / 1;
+  }
+  html.dark {
+    --aranjuez: url("/assets/img/views/aranjuez-night-wide.webp");
+    --london: url("/assets/img/views/london-night-wide.webp");
+  }
+  body:not(.artwork)::before {
+    /* Ease the sides into the paper as space opens up beyond the image. */
+    --edge: clamp(0px, 100vw - 51rem, 16%);
+    /* Let the fade extend past the image to cover fractional pixels. */
+    --bleed: min(4px, var(--edge));
+    max-width: clamp(58rem, 134vh, 80rem);
+    --side-fade: linear-gradient(to right, var(--paper) var(--bleed), transparent var(--edge), transparent calc(100% - var(--edge)), var(--paper) calc(100% - var(--bleed)));
+  }
+  body.home::before {
+    min-height: 11.5rem;
+    aspect-ratio: 4.4;
+    background: var(--side-fade),
+                linear-gradient(transparent 65%, color-mix(in srgb, var(--paper) 7%, transparent) 78%, var(--paper)),
+                var(--painting) center var(--sky, 50%) / max(34.5rem, 100% - 2 * var(--bleed)) auto no-repeat;
+  }
+  /* Keep buildings outside the detail even on narrow tablets. */
+  body:not(.home, .artwork)::before {
+    --detail-width: calc(11.5 * var(--detail-height));
+  }
+  /* Keep the tip of the clock tower in frame on the widest crop. */
+  html[data-place="london"] { --sky: 45%; }
+}
+@media (forced-colors: active) {
+  body::before { display: none; }
+}
+
+/* Full, uncropped versions and credits. */
+.artwork figure { margin: 2rem 0 3rem; }
+.artwork figure [role="img"] { aspect-ratio: var(--painting-ratio, 3 / 2); background-size: cover; }
+.artwork .aranjuez { background-image: var(--aranjuez); }
+.artwork .london { background-image: var(--london); }
+.artwork figcaption { margin-top: 0.75rem; font-size: 0.9rem; }
+.artwork small { color: var(--ink-2); }
+.artwork small a { color: inherit; }
+
 /* 5 · home ------------------------------------------------------------ */
 /* the whole bio and the links; then the apps on a panel, straight after;
    then the writing. The bio is one markdown file (index.md). */
 .home-intro { padding-top: 3rem; }
+.home-greeting {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 4vw, 23px);
+  margin: 0 0 1.35rem;
+  font-size: clamp(1.13rem, 5vw, 1.35rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.home-greeting strong { font-weight: 600; }
 .avatar {
-  display: block;
-  width: 92px;
-  height: 92px;
-  margin-bottom: 1.5rem;
+  flex: none;
   object-fit: cover;
   border-radius: 50%;
   box-shadow: 0 0 0 1px var(--line);
 }
 .home-prose p { color: var(--ink-2); }
 .home-prose strong { color: var(--ink); font-weight: 600; }
-/* "hey!" and "i'm pablo." read as one line, in ink */
-.home-intro .home-prose > p:nth-child(-n+2) { display: inline; color: var(--ink); font-size: 1.07rem; font-weight: 500; }
-.home-intro .home-prose > p:first-child::after { content: " "; }
-.home-intro .home-prose > p:nth-child(3) { margin-top: 0.75rem; }
 
 /* the apps panel: icons on hairline tiles; the one under the pointer
    (or focus) lifts, gets the accent dot, and brings its name, description

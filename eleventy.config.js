@@ -296,6 +296,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addShortcode("icon", icon);
   eleventyConfig.addShortcode("year", () => String(new Date().getFullYear()));
+  eleventyConfig.addShortcode("cssVersion", () => Math.trunc(statSync("src/assets/css/site.css").mtimeMs));
 
   eleventyConfig.addFilter("dateDisplay", (d) => (d instanceof Date ? d : new Date(d)).toISOString().slice(0, 10));
   eleventyConfig.addFilter("dateYear", (d) => (d instanceof Date ? d : new Date(d)).getUTCFullYear());
