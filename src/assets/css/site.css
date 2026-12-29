@@ -244,7 +244,8 @@ html[data-place="london"] {
     /* Ease the sides into the paper as space opens up beyond the image. */
     --edge: clamp(0px, 100vw - 51rem, 16%);
     --bleed: min(4px, var(--edge));
-    max-width: clamp(58rem, 134vh, 80rem);
+    --view-width: min(100%, clamp(58rem, 134vh, 80rem));
+    max-width: var(--view-width);
     mask-image: linear-gradient(to right, transparent var(--bleed), black var(--edge), black calc(100% - var(--edge)), transparent calc(100% - var(--bleed)));
   }
   body.home::before {
@@ -254,6 +255,9 @@ html[data-place="london"] {
     background: linear-gradient(transparent 68%, color-mix(in srgb, var(--paper) 7%, transparent) 80%, var(--paper)),
                 var(--painting) center var(--panorama-position, 75%) / 100% auto no-repeat;
   }
+}
+@media screen and (min-width: 64rem) {
+  body.home::before { max-width: calc(0.95 * var(--view-width)); }
 }
 @media (forced-colors: active) {
   body::before { display: none; }
