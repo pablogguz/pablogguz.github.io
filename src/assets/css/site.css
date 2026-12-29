@@ -194,22 +194,21 @@ html.dark .icon-sun { display: none; }
 .footer-heart svg { vertical-align: -0.125em; }
 .footer-disclaimer { margin: 0.5rem 0 0; max-width: 36rem; font-size: 0.75rem; line-height: 1.6; }
 
-/* One place per visit. Inner pages show the canopy in Aranjuez or
-   the reflections beneath the Golden Jubilee footbridge. */
+/* One place per tab. The theme changes the light in the same scene. */
 :root {
-  --aranjuez: url("/assets/img/views/impressions/aranjuez-day.webp");
-  --london: url("/assets/img/views/impressions/golden-jubilee-close-day.webp");
+  --aranjuez: url("/assets/img/views/impressions/aranjuez-lawn-day.webp");
+  --london: url("/assets/img/views/impressions/thames-day.webp");
   --painting: var(--aranjuez);
 }
 html.dark {
-  --aranjuez: url("/assets/img/views/impressions/aranjuez-night.webp");
-  --london: url("/assets/img/views/impressions/golden-jubilee-close-night.webp");
+  --aranjuez: url("/assets/img/views/impressions/aranjuez-lawn-night.webp");
+  --london: url("/assets/img/views/impressions/thames-night.webp");
 }
 html[data-place="london"] {
   --painting: var(--london);
-  --panorama-position: 35%;
+  --mobile-position: center;
+  --panorama-position: 55%;
   --detail-position: bottom;
-  --detail-width: 44rem; /* Keep the bridge piers above the mobile crop. */
 }
 
 @media screen {
@@ -221,63 +220,51 @@ html[data-place="london"] {
   }
   body.home::before {
     aspect-ratio: 2.26;
-    background: linear-gradient(transparent 55%, var(--paper)),
-                var(--painting) center 70% / cover no-repeat;
+    background: linear-gradient(transparent 68%, var(--paper)),
+                var(--painting) var(--mobile-position, left) center / cover no-repeat;
   }
+  /* Inner pages show clouds above the palace or reflections on the Thames. */
   body:not(.home, .artwork)::before {
     --detail-height: clamp(3.75rem, 8vw, 5rem);
     height: var(--detail-height);
-    background: var(--side-fade, none),
-                linear-gradient(transparent 18%, var(--paper)),
-                var(--painting) center var(--detail-position, top) / max(var(--detail-width, 23rem), 100% - 2 * var(--bleed, 0px)) auto no-repeat;
+    background: linear-gradient(transparent 18%, var(--paper)),
+                var(--painting) center var(--detail-position, top) / max(13 * var(--detail-height), 100%) auto no-repeat;
   }
 }
 @media screen and (min-width: 30rem) {
   :root {
-    --aranjuez: url("/assets/img/views/impressions/aranjuez-day-wide.webp");
-    --london: url("/assets/img/views/impressions/golden-jubilee-close-day-wide.webp");
-    --painting-ratio: 3 / 1;
+    --aranjuez: url("/assets/img/views/impressions/aranjuez-lawn-day-wide.webp");
+    --london: url("/assets/img/views/impressions/thames-day-wide.webp");
   }
   html.dark {
-    --aranjuez: url("/assets/img/views/impressions/aranjuez-night-wide.webp");
-    --london: url("/assets/img/views/impressions/golden-jubilee-close-night-wide.webp");
+    --aranjuez: url("/assets/img/views/impressions/aranjuez-lawn-night-wide.webp");
+    --london: url("/assets/img/views/impressions/thames-night-wide.webp");
   }
   body:not(.artwork)::before {
     /* Ease the sides into the paper as space opens up beyond the image. */
     --edge: clamp(0px, 100vw - 51rem, 16%);
-    /* Let the fade extend past the image to cover fractional pixels. */
     --bleed: min(4px, var(--edge));
     max-width: clamp(58rem, 134vh, 80rem);
-    --side-fade: linear-gradient(to right, var(--paper) var(--bleed), transparent var(--edge), transparent calc(100% - var(--edge)), var(--paper) calc(100% - var(--bleed)));
+    mask-image: linear-gradient(to right, transparent var(--bleed), black var(--edge), black calc(100% - var(--edge)), transparent calc(100% - var(--bleed)));
   }
   body.home::before {
     min-height: 9.5rem;
     aspect-ratio: 5.26;
-    background: var(--side-fade),
-                linear-gradient(transparent 65%, color-mix(in srgb, var(--paper) 7%, transparent) 78%, var(--paper)),
-                var(--painting) center var(--panorama-position, 47%) / max(34.5rem, 100% - 2 * var(--bleed)) auto no-repeat;
-  }
-  /* Use a little of the side fade to fit the rooftops and river together. */
-  html[data-place="london"] body.home::before {
-    --bleed: calc(var(--edge) * 0.3);
-  }
-  /* Keep buildings outside the detail even on narrow tablets. */
-  body:not(.home, .artwork)::before {
-    --detail-width: calc(11.5 * var(--detail-height));
+    /* Both panoramas fill the same frame. Only the horizon moves. */
+    background: linear-gradient(transparent 68%, color-mix(in srgb, var(--paper) 7%, transparent) 80%, var(--paper)),
+                var(--painting) center var(--panorama-position, 75%) / 100% auto no-repeat;
   }
 }
 @media (forced-colors: active) {
   body::before { display: none; }
 }
 
-/* Full, uncropped versions and credits. */
+/* Both paintings in full. */
 .artwork figure { margin: 2rem 0 3rem; }
-.artwork figure [role="img"] { aspect-ratio: var(--painting-ratio, 3 / 2); background-size: cover; }
+.artwork figure [role="img"] { aspect-ratio: 3 / 1; background-size: cover; }
 .artwork .aranjuez { background-image: var(--aranjuez); }
-.artwork .london { --painting-ratio: 3 / 1; background-image: var(--london); }
+.artwork .london { background-image: var(--london); }
 .artwork figcaption { margin-top: 0.75rem; font-size: 0.9rem; }
-.artwork small { color: var(--ink-2); }
-.artwork small a { color: inherit; }
 
 /* 5 · home ------------------------------------------------------------ */
 /* the whole bio and the links; then the apps on a panel, straight after;
